@@ -1,0 +1,68 @@
+stage: detector
+data:
+  name: pi0_libero
+  paths:
+    dataset: /path/to/lerobot_dataset
+    normalization: /path/to/normalization.json
+    splits:
+      train: /path/to/train.json
+      calibration: /path/to/calibration.json
+      validation: /path/to/validation.json
+      test: /path/to/test.json
+  observation:
+    cameras:
+    - main
+    - wrist
+  action:
+    dimension: 7
+    horizon: 10
+    format: policy_actions
+model:
+  backbone:
+    width: 1024
+    precision: bf16
+  encoder:
+    camera_slots: 3
+    latent_tokens: 32
+    latent_init_std: 0.02
+    layers: 2
+  representation:
+    dimension: 256
+  head:
+    hidden_dim: 256
+  attention:
+    layer_norm_epsilon: 1.0e-06
+    gelu_approximation: tanh
+    heads: 8
+    ff_multiplier: 4
+training:
+  loop:
+    steps: 10000
+    batch_size: 4
+    accumulation_steps: 16
+    workers: 2
+    precision: none
+  optimizer:
+    learning_rate: 0.0001
+    weight_decay: 0.01
+    betas:
+    - 0.9
+    - 0.95
+    epsilon: 1.0e-08
+    gradient_clip_norm: 1.0
+  schedule:
+    warmup_steps: 500
+    decay_steps: 20000
+    minimum_learning_rate: 1.0e-05
+  checkpoints:
+    save_every: 2000
+  logging:
+    every: 50
+  loss:
+    class_weights: null
+    class_weight_samples: 50000
+runtime:
+  output_dir: /path/to/outputs
+  evaluation_config: ../evaluation.yaml
+  selection_split: validation
+  backbone_dir: /path/to/dinov2-large

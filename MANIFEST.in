@@ -1,0 +1,4 @@
+include README.md LICENSE
+recursive-include configs *.yaml
+recursive-include scripts *.py *.sh
+recursive-include examples *.py *.sh

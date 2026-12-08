@@ -1,0 +1,38 @@
+calibration:
+  alphas:
+  - 0.05
+  - 0.1
+  - 0.15
+  - 0.2
+  - 0.25
+  protocols:
+    time-quantile:
+      alignment: time
+      calibration: quantile
+    time-envelope:
+      alignment: time
+      calibration: envelope
+    progress-quantile:
+      alignment: progress
+      calibration: quantile
+    progress-envelope:
+      alignment: progress
+      calibration: envelope
+    stage-quantile:
+      alignment: stage
+      calibration: quantile
+    stage-envelope:
+      alignment: stage
+      calibration: envelope
+  grid_size: 100
+  stages: 10
+  horizon_quantile: 0.1
+  scale_floor: 1.0e-06
+inference:
+  batch_size: 4
+  workers: 2
+server:
+  alpha: 0.1
+  host: 127.0.0.1
+  port: 7772
+  max_message_bytes: 33554432
